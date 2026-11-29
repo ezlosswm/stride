@@ -1,77 +1,86 @@
-<script>
+<script lang="ts">
+	import { onMount } from 'svelte';
+	import { slide } from 'svelte/transition';
+
 	import logo from '$lib/assets/stride-logo.svg';
 	import { navLinks } from '$lib/navLinks';
 
 	import { Button } from '$lib/components/ui/button/index.js';
-	import { Menu } from '@lucide/svelte';
-
-	import { slide } from 'svelte/transition';
+	import { Menu, X } from '@lucide/svelte';
 
 	let scrolled = $state(false);
-
-	function handleScroll() {
-		scrolled = window.scrollY > 0;
-	}
-
-	let innerWidth = $state(0);
-	let isMobile = $derived(innerWidth < 768);
-
 	let isMenuOpen = $state(false);
 
-	$effect(() => {
-		window.addEventListener('scroll', handleScroll);
+	onMount(() => {
+		function handleScroll() {
+			scrolled = window.scrollY > 0;
+		}
+
+		window.addEventListener('scroll', handleScroll, { passive: true });
+		handleScroll();
+
 		return () => {
 			window.removeEventListener('scroll', handleScroll);
 		};
 	});
 </script>
 
-<svelte:window bind:innerWidth />
-
-<header
-	class="fixed inset-x-0 top-0 z-80 h-20 w-dvw max-w-none bg-background px-6 pb-0 {isMenuOpen
-		? 'shadow-sm'
-		: ''}"
-	class:shadow-md={scrolled}
-	class:border-b={isMenuOpen}
-	class:pb-4={isMenuOpen}
->
-	{#if isMobile}
-		<nav class="flex items-center justify-between {isMenuOpen ? 'border-b' : ''}">
+<header class="fixed inset-x-0 top-0 z-50 w-full bg-background" class:shadow-md={scrolled}>
+	<div class="mx-auto max-w-7xl px-6">
+		<nav aria-label="Primary navigation" class="flex h-20 items-center justify-between">
+			<!-- Logo -->
 			<Button href="/" class="size-20 p-0" variant="ghost">
-				<img class="object-cover" src={logo} alt="Stride Logo" />
+				<img class="size-full object-contain" src={logo} alt="Stride Logo" />
 			</Button>
 
+			<!-- Desktop Navigation -->
+			<ul class="hidden items-center gap-2 md:flex">
+				{#each navLinks as nav (nav.title)}
+					<li>
+						<Button variant={nav.variant} href={nav.href}>
+							{nav.title}
+						</Button>
+					</li>
+				{/each}
+			</ul>
+
+			<!-- Mobile Menu Toggle -->
 			<Button
-				onclick={() => (isMenuOpen = !isMenuOpen)}
-				class="rounded-full"
-				size="icon-lg"
 				variant="outline"
+				size="icon-lg"
+				class="rounded-full md:hidden"
+				aria-label={isMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+				aria-expanded={isMenuOpen}
+				aria-controls="mobile-navigation"
+				onclick={() => (isMenuOpen = !isMenuOpen)}
 			>
-				<Menu />
+				{#if isMenuOpen}
+					<X />
+				{:else}
+					<Menu />
+				{/if}
 			</Button>
 		</nav>
 
+		<!-- Mobile Navigation -->
 		{#if isMenuOpen}
-			<div transition:slide={{ duration: 200 }} class="mt-4 flex flex-col gap-4 sm:mt-0">
+			<div
+				id="mobile-navigation"
+				class="flex flex-col gap-3 border-t py-4 md:hidden"
+				transition:slide={{ duration: 200 }}
+			>
 				{#each navLinks as nav (nav.title)}
-					<Button variant={nav.variant} size="lg" class="w-full justify-start" href={nav.href}
-						>{nav.title}</Button
+					<Button
+						variant={nav.variant}
+						size="lg"
+						class="w-full justify-start"
+						href={nav.href}
+						onclick={() => (isMenuOpen = false)}
 					>
+						{nav.title}
+					</Button>
 				{/each}
 			</div>
 		{/if}
-	{:else}
-		<nav class="mx-auto flex w-full max-w-7xl items-center justify-between">
-			<Button href="/" class="size-20 p-0" variant="ghost">
-				<img class="object-contain" src={logo} alt="Stride Logo" />
-			</Button>
-
-			<div class="flex items-center gap-2">
-				{#each navLinks as nav (nav.title)}
-					<Button variant={nav.variant} href={nav.href}>{nav.title}</Button>
-				{/each}
-			</div>
-		</nav>
-	{/if}
+	</div>
 </header>

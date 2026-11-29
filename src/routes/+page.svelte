@@ -21,7 +21,7 @@
 	let isLoading = $state<boolean>(false);
 
 	let { data } = $props();
-	let collections = $state(data.collections);
+	let collections = $derived(data.collections);
 
 	let sortValue = $state('lowest');
 	let searchValue = $state('');

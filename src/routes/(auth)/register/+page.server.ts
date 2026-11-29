@@ -4,6 +4,13 @@ import { regitrationFormSchema } from '$lib/schemas/registration';
 import { zod4 } from 'sveltekit-superforms/adapters';
 import { redirect, type Actions } from '@sveltejs/kit';
 import { createAuthService } from '$lib/server/auth';
+import {
+	BAD_FORMAT,
+	BAD_REQUEST,
+	INTERNAL_ERROR,
+	SEE_OTHER,
+	TOO_MANY_REQUESTS
+} from '$lib/constants/httpErrors';
 
 export const load: PageServerLoad = async () => {
 	return {
@@ -14,38 +21,47 @@ export const load: PageServerLoad = async () => {
 export const actions: Actions = {
 	default: async (event) => {
 		const form = await superValidate(event, zod4(regitrationFormSchema));
+
 		if (!form.valid) {
-			return fail(400, {
-				form
-			});
+			return fail(INTERNAL_ERROR, { form });
 		}
 
 		const { firstName, lastName, email, password } = form.data;
 
 		const authService = createAuthService(event.locals.supabase);
 
-		const result = await authService.register({
-			firstName,
-			lastName,
-			email,
-			password
-		});
+		let result;
+
+		try {
+			result = await authService.register({
+				firstName,
+				lastName,
+				email,
+				password
+			});
+		} catch (error) {
+			console.error('Unexpected registration error:', error);
+
+			return message(form, 'Something went wrong during registration.', {
+				status: INTERNAL_ERROR
+			});
+		}
 
 		if (!result.ok) {
 			console.error('Registration failed:', result.reason);
 
 			const status =
 				result.reason === 'USER_ALREADY_EXISTS'
-					? 409
+					? BAD_FORMAT
 					: result.reason === 'RATE_LIMITED'
-						? 429
+						? TOO_MANY_REQUESTS
 						: result.reason === 'WEAK_PASSWORD'
-							? 400
-							: 500;
+							? BAD_REQUEST
+							: INTERNAL_ERROR;
 
 			return message(form, result.message, { status });
 		}
 
-		redirect(303, '/dashboard');
+		redirect(SEE_OTHER, '/onboarding');
 	}
 };

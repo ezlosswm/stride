@@ -4,8 +4,8 @@
 </script>
 
 <footer class="mx-auto max-w-7xl">
-	<div class="flex flex-col items-start justify-between px-4 py-16 md:flex-row md:items-center">
-		<Button class="size-24 p-0" variant="secondary" href="/">
+	<div class="flex flex-col items-start justify-between px-4 py-8 md:flex-row md:items-center">
+		<Button class="size-16 p-0" variant="secondary" href="/">
 			<img src={logo} class="h-full object-cover" alt="Stride Logo" />
 		</Button>
 
