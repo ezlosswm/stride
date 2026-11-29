@@ -5,11 +5,17 @@
 	import PasswordInput from '$lib/components/ui/PasswordInput.svelte';
 	import { regitrationFormSchema } from '$lib/schemas/registration';
 	import { zod4 } from 'sveltekit-superforms/adapters';
-	import { defaults, superForm } from 'sveltekit-superforms';
+	import { superForm } from 'sveltekit-superforms';
+	import { untrack } from 'svelte';
 
-	const form = superForm(defaults(zod4(regitrationFormSchema)), {
-		validators: zod4(regitrationFormSchema)
-	});
+	let { form: initialForm } = $props();
+
+	const form = superForm(
+		untrack(() => initialForm),
+		{
+			validators: zod4(regitrationFormSchema)
+		}
+	);
 
 	const { form: formData, enhance, message: formMessage } = form;
 </script>

@@ -7,10 +7,16 @@
 	import { sizeCategories } from '$lib/constants/sizeCategories';
 	import { Button } from '$lib/components/ui/button';
 	import { shoeSizes } from '$lib/constants/shoeSizes';
+	import { untrack } from 'svelte';
 
-	const form = superForm(defaults(zod4(onboardingFormSchema)), {
-		validators: zod4(onboardingFormSchema)
-	});
+	let { form: initialForm } = $props();
+
+	const form = superForm(
+		untrack(() => initialForm),
+		{
+			validators: zod4(onboardingFormSchema)
+		}
+	);
 
 	const { form: formData, enhance } = form;
 </script>

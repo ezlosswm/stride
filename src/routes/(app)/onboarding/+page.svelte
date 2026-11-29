@@ -1,6 +1,8 @@
 <script lang="ts">
 	import * as Card from '$lib/components/ui/card';
 	import OnboardingForm from '$lib/forms/OnboardingForm.svelte';
+
+	const { data } = $props();
 </script>
 
 <svelte:head>
@@ -44,7 +46,7 @@
 		</Card.Header>
 
 		<Card.Content>
-			<OnboardingForm />
+			<OnboardingForm form={data.form} />
 		</Card.Content>
 	</Card.Root>
 </main>

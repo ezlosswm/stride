@@ -4,6 +4,8 @@
 
 	import RegistrationForm from '$lib/forms/RegistrationForm.svelte';
 	import GoogleIcon from '$lib/GoogleIcon.svelte';
+
+	const { data } = $props();
 </script>
 
 <svelte:head>
@@ -23,7 +25,7 @@
 		</Card.Header>
 
 		<Card.Content class="space-y-5">
-			<RegistrationForm />
+			<RegistrationForm form={data.form} />
 
 			<div class="space-y-4 text-center">
 				<p class="text-sm text-muted-foreground">
