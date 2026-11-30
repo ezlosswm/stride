@@ -15,4 +15,6 @@ export class AuthService {
 			user: result.user
 		};
 	}
+
+	async login() {}
 }

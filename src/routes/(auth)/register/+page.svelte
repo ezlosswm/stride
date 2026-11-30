@@ -27,22 +27,22 @@
 		<Card.Content class="space-y-5">
 			<RegistrationForm form={data.form} />
 
+			<div class="flex items-center gap-4">
+				<div class="h-px flex-1 bg-border"></div>
+				<span class="text-xs font-medium text-muted-foreground"> OR </span>
+				<div class="h-px flex-1 bg-border"></div>
+			</div>
+
 			<div class="space-y-4 text-center">
-				<p class="text-sm text-muted-foreground">
-					Already have an account?
-					<Button variant="link" href="/login" class="h-auto p-0">Log in</Button>
-				</p>
-
-				<div class="flex items-center gap-4">
-					<div class="h-px flex-1 bg-border"></div>
-					<span class="text-xs font-medium text-muted-foreground"> OR </span>
-					<div class="h-px flex-1 bg-border"></div>
-				</div>
-
 				<Button type="button" size="lg" variant="outline" class="w-full gap-2">
 					<GoogleIcon />
-					Sign up with Google
+					Login with Google
 				</Button>
+
+				<p class="mt-2 text-xs text-muted-foreground">
+					Already have an account?
+					<Button variant="link" href="/login" class="h-auto p-0 text-xs">Log in</Button>
+				</p>
 			</div>
 		</Card.Content>
 	</Card.Root>
