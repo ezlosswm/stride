@@ -1,5 +1,5 @@
 import type { UserProfileProps } from '$lib/domain/UserProfile';
-import type { ProfileRepository } from '$lib/repository/ProfileRepository';
+import type { ProfileRepository, ProfileSearchResults } from '$lib/repository/ProfileRepository';
 
 export class ProfileService {
 	constructor(private profileRepository: ProfileRepository) {}
@@ -32,13 +32,16 @@ export class ProfileService {
 		}
 	}
 
-	async getProfileById(userId: string) {
+	async getProfileById(userId: string): Promise<ProfileSearchResults> {
 		try {
-			const userProfile = await this.profileRepository.findProfileById(userId);
+			const results = await this.profileRepository.findProfileById(userId);
+			if (!results.ok) {
+				return results;
+			}
 
 			return {
 				ok: true as const,
-				profile: userProfile
+				profile: results.profile
 			};
 		} catch (error) {
 			console.error('ProfileService get profile error: ', error);

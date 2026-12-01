@@ -15,14 +15,13 @@
 	</form>
 
 	<h2>User Profile</h2>
-	<!-- <pre>{JSON.stringify(data.sampleProfile, null, 2)}</pre> -->
 	<p>Hey {user?.user_metadata.first_name}</p>
 	<div class="text-muted-foreground">
-		<!-- <p>
-			{data.sampleProfile.gender}
+		<p>
+			{data.userProfile.gender}
 		</p>
 		<p>
-			{data.sampleProfile.shoeSize}
-		</p> -->
+			{data.userProfile.shoeSize}
+		</p>
 	</div>
 </main>

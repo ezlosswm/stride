@@ -7,7 +7,10 @@ export const load: LayoutServerLoad = async ({ locals }) => {
 	const sessionManager = new SessionManager(locals.supabase);
 
 	const hasSession = await sessionManager.hasActiveSession();
-	if (hasSession) {
+
+	const user = await sessionManager.getCurrentUser();
+
+	if (hasSession && user) {
 		console.log('Already logged in');
 		redirect(SEE_OTHER, '/dashboard');
 	}

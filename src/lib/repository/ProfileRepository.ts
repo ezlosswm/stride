@@ -86,7 +86,7 @@ export class ProfileRepository {
 				};
 			}
 
-			const userProfile = new UserProfile(data.id, data.gender, data.shoeSize);
+			const userProfile = new UserProfile(data.id, data.gender, data.shoe_size);
 
 			return {
 				ok: true,

@@ -15,11 +15,11 @@ export const load: PageServerLoad = async ({ parent, locals }) => {
 		redirect(SEE_OTHER, '/onboarding');
 	}
 
-	// console.log('User profile: ', userProfile);
+	console.log('User profile: ', userProfile.profile);
 
-	// return {
-	// 	sampleProfile: { ...userProfile.profile }
-	// };
+	return {
+		userProfile: { ...userProfile.profile }
+	};
 };
 
 export const actions: Actions = {

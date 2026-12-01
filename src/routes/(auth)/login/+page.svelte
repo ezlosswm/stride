@@ -6,6 +6,8 @@
 	import GoogleIcon from '$lib/GoogleIcon.svelte';
 
 	const { data } = $props();
+
+	// TODO: ADD FORGOT PASSWORD FLOW
 </script>
 
 <svelte:head>
