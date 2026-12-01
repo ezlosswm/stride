@@ -25,6 +25,17 @@ export type ProfileExistsResults =
 			message: string;
 	  };
 
+export type ProfileSearchResults =
+	| {
+			ok: true;
+			profile: UserProfile;
+	  }
+	| {
+			ok: false;
+			reason: 'PROFILE_NOT_FOUND' | 'PROFILE_ERROR';
+			message: string;
+	  };
+
 export class ProfileRepository {
 	constructor(private supabase: SupabaseClient) {}
 
@@ -50,6 +61,39 @@ export class ProfileRepository {
 			};
 		} catch (err) {
 			console.error('Profile existence error: ', err);
+
+			return {
+				ok: false,
+				reason: 'PROFILE_ERROR',
+				message: 'An unexpected error occurred.'
+			};
+		}
+	}
+
+	async findProfileById(userId: string): Promise<ProfileSearchResults> {
+		try {
+			const { data, error } = await this.supabase
+				.from('profiles')
+				.select('*')
+				.eq('id', userId)
+				.single();
+
+			if (error) {
+				return {
+					ok: false,
+					reason: 'PROFILE_NOT_FOUND',
+					message: 'Profile not found.'
+				};
+			}
+
+			const userProfile = new UserProfile(data.id, data.gender, data.shoeSize);
+
+			return {
+				ok: true,
+				profile: userProfile
+			};
+		} catch (error) {
+			console.error('Error retrieving user profile', error);
 
 			return {
 				ok: false,

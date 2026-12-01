@@ -31,4 +31,23 @@ export class ProfileService {
 			};
 		}
 	}
+
+	async getProfileById(userId: string) {
+		try {
+			const userProfile = await this.profileRepository.findProfileById(userId);
+
+			return {
+				ok: true as const,
+				profile: userProfile
+			};
+		} catch (error) {
+			console.error('ProfileService get profile error: ', error);
+
+			return {
+				ok: false as const,
+				reason: 'PROFILE_ERROR' as const,
+				message: 'Unable to retrieve profile.'
+			};
+		}
+	}
 }

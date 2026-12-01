@@ -5,6 +5,7 @@ import { BAD_FORMAT, BAD_REQUEST, SEE_OTHER, INTERNAL_ERROR } from '$lib/constan
 import type { PageServerLoad } from './$types';
 import { redirect, type Actions } from '@sveltejs/kit';
 import { createProfileService } from '$lib/server/profile';
+import { SessionManager } from '$lib/services/SessionManager';
 
 export const load: PageServerLoad = async () => {
 	return {
@@ -22,10 +23,8 @@ export const actions: Actions = {
 		}
 
 		const { sizeCategory, shoeSize } = form.data;
-
-		const {
-			data: { user }
-		} = await event.locals.supabase.auth.getUser();
+		const sessionManager = new SessionManager(event.locals.supabase);
+		const user = await sessionManager.getCurrentUser();
 		if (!user) {
 			redirect(SEE_OTHER, '/login');
 		}
