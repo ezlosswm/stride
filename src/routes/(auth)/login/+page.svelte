@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { enhance } from '$app/forms';
 	import { Button } from '$lib/components/ui/button';
 	import * as Card from '$lib/components/ui/card';
 	import LoginForm from '$lib/forms/LoginForm.svelte';
@@ -36,10 +37,12 @@
 			</div>
 
 			<div class="space-y-4 text-center">
-				<Button type="button" size="lg" variant="outline" class="w-full gap-2">
-					<GoogleIcon />
-					Login with Google
-				</Button>
+				<form method="POST" action="?/loginWithGoogle" use:enhance>
+					<Button type="submit" size="lg" variant="outline" class="w-full gap-2">
+						<GoogleIcon />
+						Login with Google
+					</Button>
+				</form>
 
 				<p class="mt-2 text-xs text-muted-foreground">
 					Don't have an account?

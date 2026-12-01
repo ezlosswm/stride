@@ -13,7 +13,7 @@ export const load: PageServerLoad = async () => {
 };
 
 export const actions: Actions = {
-	default: async (event) => {
+	loginWithPassword: async (event) => {
 		const form = await superValidate(event, zod4(loginFormSchema));
 
 		if (!form.valid) {
@@ -26,14 +26,14 @@ export const actions: Actions = {
 
 		let result;
 		try {
-			result = await authService.login({
+			result = await authService.signInWithPassword({
 				email,
 				password
 			});
 		} catch (error) {
-			console.error('Unexpected registration error:', error);
+			console.error('Unexpected authentication error:', error);
 
-			return message(form, 'Something went wrong during registration.', {
+			return message(form, 'Something went wrong during authentication.', {
 				status: INTERNAL_ERROR
 			});
 		}
@@ -53,6 +53,31 @@ export const actions: Actions = {
 			return message(form, result.message, { status });
 		}
 
-		redirect(SEE_OTHER, '/onboarding');
+		redirect(SEE_OTHER, '/dashboard');
+	},
+
+	loginWithGoogle: async (event) => {
+		const authService = createAuthService(event.locals.supabase);
+
+		let result;
+		try {
+			result = await authService.signInWithOAuth(
+				`${event.url.origin}/auth/callback?next=/dashboard`
+			);
+		} catch (err) {
+			console.error('Unexpected error with Google OAuth');
+
+			return fail(INTERNAL_ERROR, { message: 'Unable to sign in with Google.' });
+		}
+
+		if (!result.ok) {
+			console.error('Signing in with Google failed: ', result.message);
+
+			return fail(INTERNAL_ERROR, {
+				message: 'Unable to sign in with Google.'
+			});
+		}
+
+		redirect(SEE_OTHER, result.url);
 	}
 };

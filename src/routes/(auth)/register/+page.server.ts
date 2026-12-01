@@ -19,7 +19,7 @@ export const load: PageServerLoad = async () => {
 };
 
 export const actions: Actions = {
-	default: async (event) => {
+	registerWithPassword: async (event) => {
 		const form = await superValidate(event, zod4(regitrationFormSchema));
 
 		if (!form.valid) {
@@ -63,5 +63,29 @@ export const actions: Actions = {
 		}
 
 		redirect(SEE_OTHER, '/onboarding');
+	},
+	loginWithGoogle: async (event) => {
+		const authService = createAuthService(event.locals.supabase);
+
+		let result;
+		try {
+			result = await authService.signInWithOAuth(
+				`${event.url.origin}/auth/callback?next=/dashboard`
+			);
+		} catch (err) {
+			console.error('Unexpected error with Google OAuth');
+
+			return fail(INTERNAL_ERROR, { message: 'Unable to sign in with Google.' });
+		}
+
+		if (!result.ok) {
+			console.error('Signing in with Google failed: ', result.message);
+
+			return fail(INTERNAL_ERROR, {
+				message: 'Unable to sign in with Google.'
+			});
+		}
+
+		redirect(SEE_OTHER, result.url);
 	}
 };

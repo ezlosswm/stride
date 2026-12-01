@@ -20,7 +20,7 @@
 	const { form: formData, enhance, message: formMessage } = form;
 </script>
 
-<form method="POST" use:enhance>
+<form method="POST" action="?/registerWithPassword" use:enhance>
 	<div class="space-y-3">
 		<Form.Field class="flex flex-col" {form} name="firstName">
 			<Form.Control>
