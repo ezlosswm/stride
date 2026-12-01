@@ -1,3 +1,4 @@
+import type { LoginUserProps } from '$lib/domain/LoginUser';
 import type { RegisterUserProps } from '$lib/domain/RegisterUser';
 import type { SupabaseClient, User } from '@supabase/supabase-js';
 
@@ -12,10 +13,21 @@ export type RegisterResult =
 			message: string;
 	  };
 
+export type LoginResult =
+	| {
+			ok: true;
+			user: User;
+	  }
+	| {
+			ok: false;
+			reason: 'USER_DOES_NOT_EXIST' | 'AUTH_ERROR' | 'INCORRECT_PASSWORD';
+			message: string;
+	  };
+
 export class UserReposity {
 	constructor(private supabase: SupabaseClient) {}
 
-	async save(user: RegisterUserProps) {
+	async save(user: RegisterUserProps): Promise<RegisterResult> {
 		try {
 			const { data, error } = await this.supabase.auth.signUp({
 				email: user.email,
@@ -84,7 +96,48 @@ export class UserReposity {
 			return {
 				ok: false,
 				reason: 'AUTH_ERROR',
-				message: 'An unexpected error occured.'
+				message: 'An unexpected error occurred.'
+			};
+		}
+	}
+
+	async signInWithPassword(loginUserProps: LoginUserProps): Promise<LoginResult> {
+		try {
+			const { data, error } = await this.supabase.auth.signInWithPassword({
+				email: loginUserProps.email,
+				password: loginUserProps.password
+			});
+
+			if (error) {
+				console.error('Supabase Auth error: ', error);
+
+				switch (error.code) {
+					case 'incorrect_password':
+						return {
+							ok: false,
+							reason: 'INCORRECT_PASSWORD',
+							message: 'Email and/or password is invalid.'
+						};
+					default:
+						return {
+							ok: false,
+							reason: 'AUTH_ERROR',
+							message: 'Something went wrong while logging in. Please try again.'
+						};
+				}
+			}
+
+			return {
+				ok: true,
+				user: data.user
+			};
+		} catch (err) {
+			console.error('Supabase login error: ', err);
+
+			return {
+				ok: false,
+				reason: 'AUTH_ERROR',
+				message: 'An unexpected error occurred.'
 			};
 		}
 	}

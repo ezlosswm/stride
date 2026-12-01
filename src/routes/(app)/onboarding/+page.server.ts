@@ -23,6 +23,11 @@ export const actions: Actions = {
 		}
 
 		const { sizeCategory, shoeSize } = form.data;
+		let size = Number(shoeSize);
+		if (Number.isNaN(size)) {
+			return message(form, 'Invalid number provided.');
+		}
+
 		const sessionManager = new SessionManager(event.locals.supabase);
 		const user = await sessionManager.getCurrentUser();
 		if (!user) {
@@ -35,7 +40,7 @@ export const actions: Actions = {
 		try {
 			result = await profileService.saveProfile(user.id, {
 				gender: sizeCategory,
-				shoeSize: shoeSize
+				shoeSize: size
 			});
 		} catch (err) {
 			console.error('Unexpected profile creation error: ', err);
