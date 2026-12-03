@@ -7,6 +7,8 @@
 	import Collections from '$lib/components/Collections.svelte';
 	import { Search, LoaderCircle } from '@lucide/svelte';
 	import { appendUniqueProducts, debounce, getLowestPrice } from '$lib';
+	import NavigationHeader from '$lib/components/NavigationHeader.svelte';
+	import Footer from '$lib/components/Footer.svelte';
 
 	const schema = {
 		'@context': 'https://schema.org',
@@ -192,6 +194,7 @@
 	{@html `<script type="application/ld+json">${JSON.stringify(schema)}<\/script>`}
 </svelte:head>
 
+<NavigationHeader />
 <Hero />
 
 <div id="collections" class="border-t">
@@ -332,3 +335,5 @@
 		</div>
 	</section>
 </div>
+
+<Footer />
