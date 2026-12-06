@@ -26,7 +26,7 @@ export const actions: Actions = {
 			return fail(INTERNAL_ERROR, { form });
 		}
 
-		const { firstName, lastName, email, password } = form.data;
+		const { fullName, email, password } = form.data;
 
 		const authService = createAuthService(event.locals.supabase);
 
@@ -34,8 +34,7 @@ export const actions: Actions = {
 
 		try {
 			result = await authService.register({
-				firstName,
-				lastName,
+				fullName,
 				email,
 				password
 			});

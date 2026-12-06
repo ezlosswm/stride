@@ -2,9 +2,9 @@
 	import * as Form from '$lib/components/ui/form';
 	import * as RadioGroup from '$lib/components/ui/radio-group';
 	import { onboardingFormSchema } from '$lib/schemas/onboarding';
-	import { defaults, superForm } from 'sveltekit-superforms';
+	import { superForm } from 'sveltekit-superforms';
 	import { zod4 } from 'sveltekit-superforms/adapters';
-	import { sizeCategories } from '$lib/constants/sizeCategories';
+	import { genderCategories } from '$lib/constants/genderCategories';
 	import { Button } from '$lib/components/ui/button';
 	import { shoeSizes } from '$lib/constants/shoeSizes';
 	import { untrack } from 'svelte';
@@ -23,15 +23,15 @@
 
 <form method="POST" use:enhance>
 	<div class="space-y-3">
-		<Form.Fieldset class="flex flex-col gap-2" {form} name="sizeCategory">
-			<Form.Legend>Select sizing category</Form.Legend>
+		<Form.Fieldset class="flex flex-col gap-2" {form} name="gender">
+			<Form.Legend>Select gender</Form.Legend>
 
 			<RadioGroup.Root
-				bind:value={$formData.sizeCategory}
+				bind:value={$formData.gender}
 				class="grid grid-cols-1 gap-4 sm:grid-cols-3"
 				name="sizeCategory"
 			>
-				{#each sizeCategories as category}
+				{#each genderCategories as category}
 					<Form.Control>
 						{#snippet children({ props })}
 							<Form.Label

@@ -1,4 +1,4 @@
-export const sizeCategories = [
+export const genderCategories = [
 	{
 		value: 'men',
 		label: "Men's",

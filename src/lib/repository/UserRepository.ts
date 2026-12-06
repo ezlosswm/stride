@@ -34,8 +34,7 @@ export class UserReposity {
 				password: user.password,
 				options: {
 					data: {
-						first_name: user.firstName,
-						last_name: user.lastName
+						full_name: user.fullName
 					}
 				}
 			});

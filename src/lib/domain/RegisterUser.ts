@@ -1,7 +1,6 @@
 export class RegisterUserProps {
 	constructor(
-		public firstName: string,
-		public lastName: string,
+		public fullName: string,
 		public readonly email: string,
 		readonly password: string
 	) {}

@@ -7,6 +7,7 @@
 	import { zod4 } from 'sveltekit-superforms/adapters';
 	import { superForm } from 'sveltekit-superforms';
 	import { untrack } from 'svelte';
+	import { LockKeyhole, Mail, RefreshCcwDot } from '@lucide/svelte';
 
 	let { form: initialForm } = $props();
 
@@ -22,24 +23,17 @@
 
 <form method="POST" action="?/registerWithPassword" use:enhance>
 	<div class="space-y-3">
-		<Form.Field class="flex flex-col" {form} name="firstName">
+		<Form.Field class="flex flex-col" {form} name="fullName">
 			<Form.Control>
 				{#snippet children({ props })}
 					<div class="flex w-full flex-col gap-2">
-						<Form.Label>First Name</Form.Label>
-						<Input bind:value={$formData.firstName} {...props} type="text" placeholder="Carlos" />
-					</div>
-				{/snippet}
-			</Form.Control>
-			<Form.FieldErrors />
-		</Form.Field>
-
-		<Form.Field class="flex flex-col" {form} name="lastName">
-			<Form.Control>
-				{#snippet children({ props })}
-					<div class="flex w-full flex-col gap-2">
-						<Form.Label>Last Name</Form.Label>
-						<Input bind:value={$formData.lastName} {...props} type="text" placeholder="Gomez" />
+						<Form.Label>Full Name</Form.Label>
+						<Input
+							bind:value={$formData.fullName}
+							{...props}
+							type="text"
+							placeholder="Carlos Gomez"
+						/>
 					</div>
 				{/snippet}
 			</Form.Control>
@@ -51,12 +45,18 @@
 				{#snippet children({ props })}
 					<div class="flex w-full flex-col gap-2">
 						<Form.Label>Email</Form.Label>
-						<Input
-							bind:value={$formData.email}
-							{...props}
-							type="email"
-							placeholder="example@stride.com"
-						/>
+						<div class="relative">
+							<Input
+								bind:value={$formData.email}
+								{...props}
+								type="email"
+								class="pl-9"
+								placeholder="example@stride.com"
+							/>
+							<Mail
+								class="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground"
+							/>
+						</div>
 					</div>
 				{/snippet}
 			</Form.Control>
@@ -68,12 +68,18 @@
 				{#snippet children({ props })}
 					<div class="flex flex-col gap-2">
 						<Form.Label>Password</Form.Label>
-						<PasswordInput
-							bind:value={$formData.password}
-							{...props}
-							type="password"
-							placeholder="•••••••••"
-						/>
+						<div class="relative">
+							<PasswordInput
+								bind:value={$formData.password}
+								{...props}
+								type="password"
+								class="pl-9"
+								placeholder="•••••••••"
+							/>
+							<LockKeyhole
+								class="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground"
+							/>
+						</div>
 					</div>
 				{/snippet}
 			</Form.Control>
@@ -85,12 +91,18 @@
 				{#snippet children({ props })}
 					<div class="flex flex-col gap-2">
 						<Form.Label>Confirm password</Form.Label>
-						<PasswordInput
-							bind:value={$formData.confirmPassword}
-							{...props}
-							type="password"
-							placeholder="•••••••••"
-						/>
+						<div class="relative">
+							<PasswordInput
+								bind:value={$formData.confirmPassword}
+								{...props}
+								type="password"
+								class="pl-9"
+								placeholder="•••••••••"
+							/>
+							<RefreshCcwDot
+								class="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground"
+							/>
+						</div>
 					</div>
 				{/snippet}
 			</Form.Control>

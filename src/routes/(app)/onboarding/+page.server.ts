@@ -22,7 +22,7 @@ export const actions: Actions = {
 			});
 		}
 
-		const { sizeCategory, shoeSize } = form.data;
+		const { gender, shoeSize } = form.data;
 		let size = Number(shoeSize);
 		if (Number.isNaN(size)) {
 			return message(form, 'Invalid number provided.');
@@ -39,7 +39,7 @@ export const actions: Actions = {
 		let result;
 		try {
 			result = await profileService.saveProfile(user.id, {
-				gender: sizeCategory,
+				gender: gender,
 				shoeSize: size
 			});
 		} catch (err) {
@@ -56,6 +56,6 @@ export const actions: Actions = {
 			return message(form, result.message, { status });
 		}
 
-		redirect(303, '/dashboard');
+		redirect(SEE_OTHER, '/dashboard');
 	}
 };

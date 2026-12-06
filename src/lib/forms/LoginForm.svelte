@@ -7,6 +7,7 @@
 	import { superForm } from 'sveltekit-superforms';
 	import { untrack } from 'svelte';
 	import { loginFormSchema } from '$lib/schemas/login';
+	import { Lock, Mail } from '@lucide/svelte';
 
 	let { form: initialForm } = $props();
 
@@ -27,12 +28,18 @@
 				{#snippet children({ props })}
 					<div class="flex w-full flex-col gap-2">
 						<Form.Label>Email</Form.Label>
-						<Input
-							bind:value={$formData.email}
-							{...props}
-							type="email"
-							placeholder="example@stride.com"
-						/>
+						<div class="relative">
+							<Input
+								bind:value={$formData.email}
+								{...props}
+								type="email"
+								class="pl-9"
+								placeholder="example@stride.com"
+							/>
+							<Mail
+								class="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground"
+							/>
+						</div>
 					</div>
 				{/snippet}
 			</Form.Control>
@@ -44,12 +51,18 @@
 				{#snippet children({ props })}
 					<div class="flex flex-col gap-2">
 						<Form.Label>Password</Form.Label>
-						<PasswordInput
-							bind:value={$formData.password}
-							{...props}
-							type="password"
-							placeholder="•••••••••"
-						/>
+						<div class="relative">
+							<PasswordInput
+								bind:value={$formData.password}
+								{...props}
+								type="password"
+								class="pl-9"
+								placeholder="•••••••••"
+							/>
+							<Lock
+								class="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground"
+							/>
+						</div>
 					</div>
 				{/snippet}
 			</Form.Control>

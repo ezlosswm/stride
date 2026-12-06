@@ -3,11 +3,8 @@ import type { LayoutServerLoad } from './$types';
 import { createProfileService } from '$lib/server/profile';
 import { SEE_OTHER } from '$lib/constants/httpErrors';
 
-export const load: LayoutServerLoad = async ({ locals }) => {
-	const {
-		data: { user }
-	} = await locals.supabase.auth.getUser();
-
+export const load: LayoutServerLoad = async ({ parent, locals }) => {
+	const { user } = await parent();
 	if (!user) {
 		redirect(SEE_OTHER, '/login');
 	}
