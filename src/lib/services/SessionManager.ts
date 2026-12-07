@@ -1,5 +1,7 @@
-import type { Session, SupabaseClient, User } from '@supabase/supabase-js';
+import type { User } from '$lib/domain/User';
+import type { Session, SupabaseClient } from '@supabase/supabase-js';
 
+// Need to replace the Supabase User type with user domain
 export interface ISessionManager {
 	hasActiveSession(): Promise<boolean>;
 	getSession(): Promise<Session | null>;
@@ -35,11 +37,17 @@ export class SessionManager implements ISessionManager {
 
 	async getCurrentUser(): Promise<User | null> {
 		const { data, error } = await this.supabase.auth.getUser();
-		if (error) {
+		if (error || !data.user) {
 			return null;
 		}
 
-		return data.user;
+		return {
+			id: data.user.id,
+			fullName: data.user.user_metadata.full_name || '',
+			email: data.user.email || '',
+			createdAt: data.user.created_at || '',
+			isActive: true
+		};
 	}
 
 	async terminateSession(): Promise<void> {

@@ -1,7 +1,7 @@
-export class User {
-	constructor(
-		public readonly email: string,
-		public createdAt: string,
-		protected isActive: boolean = true
-	) {}
+export interface User {
+	readonly id: string;
+	readonly fullName: string;
+	readonly email: string;
+	readonly createdAt: string;
+	readonly isActive: boolean;
 }

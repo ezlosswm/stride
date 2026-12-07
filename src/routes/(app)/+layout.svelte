@@ -5,10 +5,16 @@
 	import DashboardNavigation from '$lib/components/DashboardNavigation.svelte';
 	import DashboardMobileNavigation from '$lib/components/DashboardMobileNavigation.svelte';
 
-	let { children } = $props();
+	let { data, children } = $props();
+
+	const userInfo = $derived(data.user);
 </script>
 
 <!-- <svelte:head><link rel="icon" href={stride} /></svelte:head> -->
+
+<pre>
+	{JSON.stringify(userInfo, null, 2)}
+</pre>
 
 <DashboardNavigation />
 {@render children()}

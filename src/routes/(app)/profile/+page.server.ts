@@ -5,9 +5,28 @@ import type { PageServerLoad } from './$types';
 import { redirect, type Actions } from '@sveltejs/kit';
 import { SessionManager } from '$lib/services/SessionManager';
 import { INTERNAL_ERROR, SEE_OTHER } from '$lib/constants/httpErrors';
+import { ProfileService } from '$lib/services/ProfileService';
 
-export const load: PageServerLoad = async () => {
+export const load: PageServerLoad = async ({ parent, locals }) => {
+	const { user } = await parent();
+	if (!user) {
+		redirect(SEE_OTHER, '/login');
+	}
+
+	const profileService = new ProfileService(locals.supabase);
+
+	const profileResult = await profileService.getProfileById(user.id);
+	if (!profileResult.ok) {
+		console.error('Error retrieving profile:', profileResult.message);
+		return fail(INTERNAL_ERROR, {
+			message: 'Unable to retrieve your profile. Please try again later.'
+		});
+	}
+
+	const profileData = profileResult.profile;
+
 	return {
+		profileData,
 		form: await superValidate(zod4(profileSchema))
 	};
 };
