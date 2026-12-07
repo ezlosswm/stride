@@ -8,4 +8,4 @@ export const onboardingFormSchema = z.object({
 	)
 });
 
-export type OnboardingFormSchema = typeof onboardingFormSchema;
+export type OnboardingFormSchema = z.infer<typeof onboardingFormSchema>;

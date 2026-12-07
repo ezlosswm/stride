@@ -1,4 +1,4 @@
-<script>
+<script lang="ts">
 	import { MoonIcon } from '@lucide/svelte';
 	import { Button } from './ui/button';
 
@@ -16,6 +16,14 @@
 			href: '/profile'
 		}
 	];
+
+	function getInitials(fullName: string): string {
+		const names = fullName.split(' ');
+		const initials = names.map((name) => name.charAt(0).toUpperCase());
+		return initials.join('');
+	}
+
+	let { userName } = $props();
 </script>
 
 <header class="sticky top-0 z-50 w-full bg-background/90 backdrop-blur-md">
@@ -52,7 +60,7 @@
 						href="/profile"
 						variant="outline"
 						class="size-10 bg-foreground! font-bold text-background hover:text-background/85"
-						>CG</Button
+						>{getInitials(userName)}</Button
 					>
 				</div>
 			</div>

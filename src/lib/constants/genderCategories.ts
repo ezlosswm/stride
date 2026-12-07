@@ -1,4 +1,10 @@
-export const genderCategories = [
+interface GenderCategory {
+	value: string;
+	label: string;
+	description: string;
+}
+
+export const genderCategories: GenderCategory[] = [
 	{
 		value: 'men',
 		label: "Men's",

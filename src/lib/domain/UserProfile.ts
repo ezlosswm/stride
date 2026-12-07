@@ -1,15 +1,9 @@
-export class UserProfileProps {
-	constructor(
-		public gender: string,
-		public shoeSize: number
-	) {}
+export interface UserProfileProps {
+	gender: string;
+	shoeSize: number;
 }
-export class UserProfile extends UserProfileProps {
-	constructor(
-		public readonly id: string,
-		gender: string,
-		shoeSize: number
-	) {
-		super(gender, shoeSize);
-	}
+export interface UserProfile extends UserProfileProps {
+	readonly id: string;
+	gender: string;
+	shoeSize: number;
 }

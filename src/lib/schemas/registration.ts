@@ -12,4 +12,4 @@ export const regitrationFormSchema = z
 		path: ['confirmPassword']
 	});
 
-export type RegistrationFormSchema = typeof regitrationFormSchema;
+export type RegistrationFormSchema = z.infer<typeof regitrationFormSchema>;

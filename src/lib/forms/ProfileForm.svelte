@@ -7,8 +7,23 @@
 	import { Input } from '$lib/components/ui/input';
 	import { profileSchema } from '$lib/schemas/profile';
 	import { Mail } from '@lucide/svelte';
+	import type { User } from '$lib/domain/User';
+	import type { UserProfile } from '$lib/domain/UserProfile';
+	import type { SuperValidated } from 'sveltekit-superforms';
+	import type { ProfileSchema } from '$lib/schemas/profile.js';
+	import * as Select from '$lib/components/ui/select';
+	import { genderCategories } from '$lib/constants/genderCategories';
+	import { shoeSizes } from '$lib/constants/shoeSizes';
 
-	let { form: initialForm } = $props();
+	// TODO: Needs to partially submit
+
+	type Props = {
+		user: User;
+		profile: UserProfile;
+		form: SuperValidated<ProfileSchema>;
+	};
+
+	let { form: initialForm, user, profile }: Props = $props();
 
 	const form = superForm(
 		untrack(() => initialForm),
@@ -18,6 +33,39 @@
 	);
 
 	const { form: formData, enhance, message: formMessage } = form;
+
+	const selectedShoeSize = $derived(
+		shoeSizes.find((size) => {
+			if ($formData.gender === 'women') {
+				return size.female === $formData.shoeSize;
+			}
+
+			return size.male === $formData.shoeSize;
+		})
+	);
+
+	const shoeSizeLabel = $derived.by(() => {
+		if (!selectedShoeSize) return 'Select shoe size';
+
+		if ($formData.gender === 'men') {
+			return `US M ${selectedShoeSize.male}`;
+		}
+
+		if ($formData.gender === 'women') {
+			return `US W ${selectedShoeSize.female}`;
+		}
+
+		return selectedShoeSize.value;
+	});
+
+	const handleGenderChange = (value: string | undefined) => {
+		if (!value) return;
+
+		if (!['men', 'women', 'unisex'].includes(value)) return;
+
+		$formData.gender = value as 'men' | 'women' | 'unisex';
+		$formData.shoeSize = '';
+	};
 </script>
 
 <!-- {#if formMessage}
@@ -26,7 +74,7 @@
 	</div>
 {/if} -->
 
-<form method="POST" use:enhance>
+<form method="POST" action="?/save" use:enhance>
 	<div class="space-y-3">
 		<Form.Field class="flex flex-col" {form} name="fullName">
 			<Form.Control>
@@ -37,7 +85,7 @@
 							bind:value={$formData.fullName}
 							{...props}
 							type="text"
-							placeholder="Carlos Gomez"
+							placeholder={user.fullName}
 						/>
 					</div>
 				{/snippet}
@@ -56,7 +104,7 @@
 								{...props}
 								type="email"
 								class="pl-9"
-								placeholder="carlos.gomez@example.com"
+								placeholder={user.email}
 							/>
 							<Mail
 								class="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground"
@@ -67,6 +115,75 @@
 			</Form.Control>
 			<Form.FieldErrors />
 		</Form.Field>
+
+		<Form.Fieldset class="flex w-full flex-col" {form} name="gender">
+			<Form.Legend class="text-xs">Sizing category</Form.Legend>
+
+			<Select.Root
+				name="gender"
+				type="single"
+				value={$formData.gender}
+				onValueChange={handleGenderChange}
+			>
+				<Form.Control>
+					{#snippet children({ props })}
+						<Select.Trigger {...props} class="w-full">
+							<Select.Value placeholder="Select sizing category">
+								{genderCategories.find((category) => category.value === $formData.gender)?.label ??
+									'Select sizing category'}
+							</Select.Value>
+						</Select.Trigger>
+					{/snippet}
+				</Form.Control>
+
+				<Select.Content class="w-full">
+					{#each genderCategories as category}
+						<Select.Item class="capitalize" value={category.value}>
+							{category.label}
+						</Select.Item>
+					{/each}
+				</Select.Content>
+			</Select.Root>
+
+			<Form.FieldErrors />
+		</Form.Fieldset>
+
+		<Form.Fieldset class="flex w-full flex-col" {form} name="shoeSize">
+			<Form.Legend class="text-xs">Default US shoe size</Form.Legend>
+
+			<Select.Root name="shoeSize" type="single" bind:value={$formData.shoeSize}>
+				<Form.Control>
+					{#snippet children({ props })}
+						<Select.Trigger {...props} class="w-full">
+							<Select.Value placeholder="Select shoe size">
+								{shoeSizeLabel}
+							</Select.Value>
+						</Select.Trigger>
+					{/snippet}
+				</Form.Control>
+
+				<Select.Content class="w-full">
+					{#each shoeSizes as size}
+						<Select.Item value={$formData.gender === 'women' ? size.female : size.male}>
+							{#if $formData.gender === 'men'}
+								US M {size.male}
+							{:else if $formData.gender === 'women'}
+								US W {size.female}
+							{:else}
+								{size.value}
+							{/if}
+						</Select.Item>
+					{/each}
+				</Select.Content>
+			</Select.Root>
+			{#if selectedShoeSize}
+				<span class="text-xs text-muted-foreground">
+					Equivalent sizing: {selectedShoeSize.value}
+				</span>
+			{/if}
+
+			<Form.FieldErrors />
+		</Form.Fieldset>
 
 		<Button type="submit" class="w-full" size="lg">Save Profile Changes</Button>
 	</div>

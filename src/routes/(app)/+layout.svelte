@@ -12,11 +12,8 @@
 
 <!-- <svelte:head><link rel="icon" href={stride} /></svelte:head> -->
 
-<pre>
-	{JSON.stringify(userInfo, null, 2)}
-</pre>
+<DashboardNavigation userName={userInfo.fullName} />
 
-<DashboardNavigation />
 {@render children()}
 
 <DashboardMobileNavigation />

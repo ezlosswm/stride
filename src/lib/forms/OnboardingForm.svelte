@@ -19,6 +19,16 @@
 	);
 
 	const { form: formData, enhance } = form;
+
+	const selectedSizeLabel = $derived(
+		$formData.gender === 'men'
+			? `M ${$formData.shoeSize ? (shoeSizes.find((s) => s.value === $formData.shoeSize)?.male ?? '') : ''}`
+			: $formData.gender === 'women'
+				? `F ${$formData.shoeSize ? (shoeSizes.find((s) => s.value === $formData.shoeSize)?.female ?? '') : ''}`
+				: $formData.shoeSize
+					? (shoeSizes.find((s) => s.value === $formData.shoeSize)?.value.replace('US ', '') ?? '')
+					: ''
+	);
 </script>
 
 <form method="POST" use:enhance>
@@ -59,7 +69,10 @@
 		<Form.Fieldset class="flex flex-col" {form} name="shoeSize">
 			<div class="flex justify-between">
 				<Form.Legend>Select your US shoe size</Form.Legend>
-				<p class="tracking-widest text-primary">M {$formData.shoeSize}</p>
+
+				<p class="tracking-widest text-primary">
+					{selectedSizeLabel}
+				</p>
 			</div>
 			<RadioGroup.Root
 				bind:value={$formData.shoeSize}
@@ -73,8 +86,16 @@
 								class="flex cursor-pointer justify-center rounded-lg border border-border p-3 transition-colors duration-100 ease-in hover:border-primary/60 has-data-[state=checked]:bg-primary/80 has-data-[state=checked]:text-background "
 							>
 								<div>
-									<RadioGroup.Item class="hidden" {...props} value={shoeSize} />
-									<p>{shoeSize}</p>
+									<RadioGroup.Item class="hidden" {...props} value={shoeSize.value} />
+									<p>
+										{#if $formData.gender === 'men'}
+											{shoeSize.male}
+										{:else if $formData.gender === 'women'}
+											{shoeSize.female}
+										{:else}
+											{shoeSize.male} / {shoeSize.female}
+										{/if}
+									</p>
 								</div>
 							</Form.Label>
 						{/snippet}

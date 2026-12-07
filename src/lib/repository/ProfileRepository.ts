@@ -1,4 +1,4 @@
-import { UserProfile, UserProfileProps } from '$lib/domain/UserProfile';
+import type { UserProfile, UserProfileProps } from '$lib/domain/UserProfile';
 import type { SupabaseClient } from '@supabase/supabase-js';
 
 const ERROR_CODE_ALREADY_EXISTS = '23505';
@@ -86,7 +86,11 @@ export class ProfileRepository {
 				};
 			}
 
-			const userProfile = new UserProfile(data.id, data.gender, data.shoe_size);
+			const userProfile = {
+				id: data.id,
+				gender: data.gender,
+				shoeSize: data.shoe_size
+			};
 
 			return {
 				ok: true,
@@ -132,7 +136,11 @@ export class ProfileRepository {
 				};
 			}
 
-			const savedProfile = new UserProfile(userId, data.gender, data.shoe_size);
+			const savedProfile = {
+				id: userId,
+				gender: data.gender,
+				shoeSize: data.shoe_size
+			};
 
 			return {
 				ok: true,

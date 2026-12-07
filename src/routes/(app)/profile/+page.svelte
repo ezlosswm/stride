@@ -1,12 +1,22 @@
-<!-- Beginning card -->
 <script lang="ts">
 	import * as Card from '$lib/components/ui/card';
 	import { Button } from '$lib/components/ui/button';
 	import { LogOut } from '@lucide/svelte';
 	import ProfileForm from '$lib/forms/ProfileForm.svelte';
 	import { enhance } from '$app/forms';
+	import type { User } from '$lib/domain/User.js';
+	import type { UserProfile } from '$lib/domain/UserProfile.js';
+	import type { SuperValidated } from 'sveltekit-superforms';
+	import type { ProfileSchema } from '$lib/schemas/profile.js';
 
-	let { data } = $props();
+	type PageData = {
+		user: User;
+		profile: UserProfile;
+		form: SuperValidated<ProfileSchema>;
+	};
+
+	const { data }: { data: PageData } = $props();
+	const { user, profile } = $derived(data);
 </script>
 
 <main class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
@@ -17,11 +27,11 @@
 
 			<!-- Name & email -->
 			<div class="flex flex-col gap-px">
-				<Card.Title class="text-lg">Carlos Gomez</Card.Title>
+				<Card.Title class="text-lg">{user.fullName}</Card.Title>
 				<Card.Description class="flex flex-col sm:flex-row">
-					<span>carlos.gomez@example.com</span>
+					<span>{user.email}</span>
 					<span class="hidden sm:block">•</span>
-					<span>US Men's US 10</span>
+					<span class="capitalize">US {profile?.gender}'s Size {profile?.shoeSize}</span>
 				</Card.Description>
 			</div>
 		</Card.Header>
@@ -44,7 +54,7 @@
 			</Card.Description>
 		</Card.Header>
 		<Card.Content>
-			<ProfileForm form={data.form} />
+			<ProfileForm {user} {profile} form={data.form} />
 		</Card.Content>
 	</Card.Root>
 </main>

@@ -11,8 +11,6 @@ export const load: LayoutServerLoad = async ({ locals }) => {
 		redirect(SEE_OTHER, '/login');
 	}
 
-	console.log('User info:', user);
-
 	return {
 		user
 	};
