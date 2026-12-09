@@ -31,7 +31,7 @@
 	</form>
 
 	<h2>User Profile</h2>
-	<p>Hey {user?.user_metadata.first_name}</p>
+	<p>Hey {user.fullName}</p>
 	<div class="text-muted-foreground">
 		<p>
 			{data.userProfile.gender}

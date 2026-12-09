@@ -19,7 +19,7 @@
 	const { user, profile } = $derived(data);
 </script>
 
-<main class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+<main class="mx-auto max-w-7xl space-y-5 px-4 py-8 sm:px-6 lg:px-8">
 	<Card.Root class="gap-0">
 		<Card.Header class="flex items-center gap-2 p-(--card-spacing)">
 			<!-- Avatar -->
@@ -56,5 +56,36 @@
 		<Card.Content>
 			<ProfileForm {user} {profile} form={data.form} />
 		</Card.Content>
+	</Card.Root>
+
+	<Card.Root class="sm:flex-row">
+		<Card.Header class="w-full flex-1">
+			<Card.Title class="text-2xl">Google Account</Card.Title>
+			<Card.Description>
+				Link your Google account for one-click sign-in across devices.
+			</Card.Description>
+		</Card.Header>
+		<Card.Action class="w-full p-(--card-spacing) sm:w-1/4">
+			<Button variant="outline" size="lg" class="w-full rounded-full font-semibold tracking-[1px]"
+				>Link Google</Button
+			>
+		</Card.Action>
+	</Card.Root>
+
+	<Card.Root class="border border-danger sm:flex-row">
+		<Card.Header class="w-full flex-1">
+			<Card.Title class="text-2xl text-danger">Delete Account</Card.Title>
+			<Card.Description>
+				Permanently delete your STRIDE account, favorited sneakers, and purchase history. This
+				action cannot be undone.
+			</Card.Description>
+		</Card.Header>
+		<Card.Action class="w-full p-(--card-spacing) sm:w-1/4">
+			<Button
+				size="lg"
+				class="w-full rounded-full border bg-destructive font-semibold tracking-[1px] text-background"
+				>Delete Account</Button
+			>
+		</Card.Action>
 	</Card.Root>
 </main>

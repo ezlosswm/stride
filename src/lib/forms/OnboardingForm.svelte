@@ -20,15 +20,24 @@
 
 	const { form: formData, enhance } = form;
 
-	const selectedSizeLabel = $derived(
-		$formData.gender === 'men'
-			? `M ${$formData.shoeSize ? (shoeSizes.find((s) => s.value === $formData.shoeSize)?.male ?? '') : ''}`
-			: $formData.gender === 'women'
-				? `F ${$formData.shoeSize ? (shoeSizes.find((s) => s.value === $formData.shoeSize)?.female ?? '') : ''}`
-				: $formData.shoeSize
-					? (shoeSizes.find((s) => s.value === $formData.shoeSize)?.value.replace('US ', '') ?? '')
-					: ''
+	const selectedShoeSize = $derived(
+		shoeSizes.find((size) => {
+			if ($formData.gender === 'women') {
+				return size.female === $formData.shoeSize;
+			}
+
+			return size.male === $formData.shoeSize;
+		})
 	);
+
+	function handleGenderChange(value: string | undefined) {
+		if (!value) return;
+
+		if (!['men', 'women', 'unisex'].includes(value)) return;
+
+		$formData.gender = value as 'men' | 'women' | 'unisex';
+		$formData.shoeSize = '';
+	}
 </script>
 
 <form method="POST" use:enhance>
@@ -37,9 +46,10 @@
 			<Form.Legend>Select gender</Form.Legend>
 
 			<RadioGroup.Root
-				bind:value={$formData.gender}
+				value={$formData.gender}
+				onValueChange={handleGenderChange}
 				class="grid grid-cols-1 gap-4 sm:grid-cols-3"
-				name="sizeCategory"
+				name="gender"
 			>
 				{#each genderCategories as category}
 					<Form.Control>
@@ -49,31 +59,35 @@
 							>
 								<div class="flex w-full flex-col place-content-center gap-2">
 									<div class="flex w-full flex-1 justify-between">
-										<Form.Label class="text-sm font-medium">{category.label}</Form.Label>
+										<Form.Label class="text-sm font-medium">
+											{category.label}
+										</Form.Label>
+
 										<RadioGroup.Item
 											{...props}
 											value={category.value}
 											class="size-4 shrink-0 border border-input text-primary data-[state=checked]:border-primary"
 										/>
 									</div>
-									<p class="text-muted-foreground">{category.description}</p>
+
+									<p class="text-muted-foreground">
+										{category.description}
+									</p>
 								</div>
 							</Form.Label>
 						{/snippet}
 					</Form.Control>
 				{/each}
 			</RadioGroup.Root>
+
 			<Form.FieldErrors />
 		</Form.Fieldset>
 
 		<Form.Fieldset class="flex flex-col" {form} name="shoeSize">
 			<div class="flex justify-between">
 				<Form.Legend>Select your US shoe size</Form.Legend>
-
-				<p class="tracking-widest text-primary">
-					{selectedSizeLabel}
-				</p>
 			</div>
+
 			<RadioGroup.Root
 				bind:value={$formData.shoeSize}
 				class="grid grid-cols-4 sm:grid-cols-6"
@@ -83,10 +97,15 @@
 					<Form.Control>
 						{#snippet children({ props })}
 							<Form.Label
-								class="flex cursor-pointer justify-center rounded-lg border border-border p-3 transition-colors duration-100 ease-in hover:border-primary/60 has-data-[state=checked]:bg-primary/80 has-data-[state=checked]:text-background "
+								class="flex cursor-pointer justify-center rounded-lg border border-border p-3 transition-colors duration-100 ease-in hover:border-primary/60 has-data-[state=checked]:bg-primary/80 has-data-[state=checked]:text-background"
 							>
 								<div>
-									<RadioGroup.Item class="hidden" {...props} value={shoeSize.value} />
+									<RadioGroup.Item
+										class="hidden"
+										{...props}
+										value={$formData.gender === 'women' ? shoeSize.female : shoeSize.male}
+									/>
+
 									<p>
 										{#if $formData.gender === 'men'}
 											{shoeSize.male}
@@ -102,6 +121,13 @@
 					</Form.Control>
 				{/each}
 			</RadioGroup.Root>
+
+			{#if selectedShoeSize}
+				<p class="text-sm text-muted-foreground">
+					Equivalent sizing: {selectedShoeSize.value}
+				</p>
+			{/if}
+
 			<Form.FieldErrors />
 		</Form.Fieldset>
 
@@ -109,9 +135,10 @@
 			class="flex flex-col-reverse items-center justify-between gap-3 border-t border-border pt-(--card-spacing) sm:flex-row"
 		>
 			<p class="text-muted-foreground">You can update your size anytime in Profile</p>
-			<Button type="submit" class="h-11 w-full rounded-full px-6 sm:w-auto" size="lg"
-				>Save & Go to Dashboard</Button
-			>
+
+			<Button type="submit" class="h-11 w-full rounded-full px-6 sm:w-auto" size="lg">
+				Save & Go to Dashboard
+			</Button>
 		</div>
 	</div>
 </form>
