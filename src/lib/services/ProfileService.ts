@@ -1,5 +1,8 @@
 import type { UserProfileProps } from '$lib/domain/UserProfile';
-import type { ProfileRepository, ProfileSearchResults } from '$lib/repository/ProfileRepository';
+import type {
+	ProfileRepository,
+	ProfileSearchResults
+} from '$lib/infrastructure/repository/ProfileRepository';
 
 export class ProfileService {
 	constructor(private profileRepository: ProfileRepository) {}

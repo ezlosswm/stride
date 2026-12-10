@@ -17,8 +17,6 @@ export const load: PageServerLoad = async ({ parent, locals }) => {
 		redirect(SEE_OTHER, '/onboarding');
 	}
 
-	console.log('User profile: ', userProfile.profile);
-
 	return {
 		userProfile: { ...userProfile.profile },
 		form: await superValidate(zod4(searchFormSchema))
@@ -33,9 +31,36 @@ export const actions: Actions = {
 			return fail(INTERNAL_ERROR, { form });
 		}
 
+		const sessionManager = new SessionManager(event.locals.supabase);
+		const user = await sessionManager.getCurrentUser();
+		if (!user) {
+			redirect(SEE_OTHER, '/login');
+		}
+
+		const profileService = createProfileService(event.locals.supabase);
+		const hasProfile = await profileService.hasProfile(user.id);
+		if (!hasProfile) {
+			redirect(SEE_OTHER, '/onboarding');
+		}
+
+		const profileResult = await profileService.getProfileById(user.id);
+		if (!profileResult.ok) {
+			return fail(INTERNAL_ERROR, {
+				form,
+				message: profileResult.message
+			});
+		}
+
 		const { query } = form.data;
 
-		console.log('Query: ', query);
+		const profile = profileResult.profile;
+		const searchParams = {
+			query: query,
+			gender: profile.gender,
+			shoeSize: profile.shoeSize
+		};
+
+		console.log('Query: ', searchParams);
 	},
 	logout: async ({ locals }) => {
 		const sessionManager = new SessionManager(locals.supabase);

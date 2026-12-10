@@ -1,5 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { ProfileRepository } from '$lib/repository/ProfileRepository';
+import { ProfileRepository } from '$lib/infrastructure/repository/ProfileRepository';
 import { ProfileService } from '$lib/services/ProfileService';
 
 export function createProfileService(supabase: SupabaseClient) {

@@ -1,7 +1,7 @@
 import type { LoginUserProps } from '$lib/domain/LoginUser';
 import { RegisterUserProps } from '$lib/domain/RegisterUser';
 import type { IOAuthProvider } from '$lib/providers/OAuthProvider';
-import { UserReposity } from '$lib/repository/UserRepository';
+import { UserReposity } from '$lib/infrastructure/repository/UserRepository';
 
 type OAuthProvider = 'google';
 export class AuthService {

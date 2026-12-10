@@ -1,5 +1,5 @@
 import { AuthService } from '$lib/services/AuthService';
-import { UserReposity } from '$lib/repository/UserRepository';
+import { UserReposity } from '$lib/infrastructure/repository/UserRepository';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { GoogleOAuthProvider } from '$lib/providers/OAuthProvider';
 
