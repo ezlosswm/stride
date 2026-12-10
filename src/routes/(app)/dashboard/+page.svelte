@@ -1,12 +1,18 @@
 <script lang="ts">
-	import { enhance } from '$app/forms';
 	import SneakerCard from '$lib/components/SneakerCard.svelte';
+	import * as Card from '$lib/components/ui/card';
 	import { Sneaker } from '$lib/domain/Sneaker';
-	import Button from '$lib/components/ui/button/button.svelte';
 	import type { PageData } from './$types';
+	import DashboardSearchForm from '$lib/forms/DashboardSearchForm.svelte';
 
 	const { data }: { data: PageData } = $props();
 	const user = $derived(data.user);
+
+	let samplequery = $state('Sample query ...');
+
+	function handleSearchQuery(q: string) {
+		samplequery = q;
+	}
 
 	const sneakerSample = new Sneaker(
 		'1',
@@ -23,24 +29,24 @@
 	);
 </script>
 
-<main class="relative mt-20 min-h-screen">
-	<h1 class="text-xl">Dashboard</h1>
-
-	<form method="POST" action="?/logout" use:enhance>
-		<Button type="submit" variant="destructive">Logout</Button>
-	</form>
-
-	<h2>User Profile</h2>
-	<p>Hey {user.fullName}</p>
-	<div class="text-muted-foreground">
-		<p>
-			{data.userProfile.gender}
+<main>
+	<div class="w-full max-w-sm p-(--card-spacing)">
+		<h1 class="font-heading text-2xl font-medium tracking-[-1px]">Your favorited sneakers.</h1>
+		<p class="text-sm text-muted-foreground">
+			Live lowest asks across StockX and GOAT. Search below to add more pairs to your watchlist.
 		</p>
-		<p>
-			{data.userProfile.shoeSize}
-		</p>
-
-		<!-- Card component to display sneakers -->
-		<SneakerCard sneaker={sneakerSample} />
 	</div>
+
+	<Card.Root>
+		<Card.Header>
+			<DashboardSearchForm {samplequery} form={data.form} />
+		</Card.Header>
+	</Card.Root>
+
+	<div class="px-5 md:px-8">
+		<pre>{samplequery}</pre>
+	</div>
+
+	<!-- Card component to display sneakers -->
+	<SneakerCard sneaker={sneakerSample} />
 </main>
