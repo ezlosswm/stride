@@ -6,6 +6,7 @@ import { SessionManager } from '$lib/services/SessionManager';
 import { superValidate } from 'sveltekit-superforms';
 import { zod4 } from 'sveltekit-superforms/adapters';
 import { searchFormSchema } from '$lib/schemas/search';
+import { createMarketplaceService } from '$lib/server/marketplace';
 
 export const load: PageServerLoad = async ({ parent, locals }) => {
 	const { user } = await parent();
@@ -54,13 +55,18 @@ export const actions: Actions = {
 		const { query } = form.data;
 
 		const profile = profileResult.profile;
-		const searchParams = {
-			query: query,
-			gender: profile.gender,
-			shoeSize: profile.shoeSize
-		};
 
-		console.log('Query: ', searchParams);
+		const marketplaceSearchService = createMarketplaceService();
+
+		const q = await marketplaceSearchService.search({
+			query: query,
+			shoeSize: profile.shoeSize.toString(),
+			gender: profile.gender,
+			limit: 1,
+			page: 1
+		});
+
+		console.log('Query in +page.server.ts', q);
 	},
 	logout: async ({ locals }) => {
 		const sessionManager = new SessionManager(locals.supabase);

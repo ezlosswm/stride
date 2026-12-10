@@ -1,7 +1,7 @@
 <script lang="ts">
 	import SneakerCard from '$lib/components/SneakerCard.svelte';
 	import * as Card from '$lib/components/ui/card';
-	import { Sneaker } from '$lib/domain/Sneaker';
+	import { Sneaker } from '$lib/domain/sneakers/Sneaker';
 	import type { PageData } from './$types';
 	import DashboardSearchForm from '$lib/forms/DashboardSearchForm.svelte';
 

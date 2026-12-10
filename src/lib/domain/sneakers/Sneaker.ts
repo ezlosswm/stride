@@ -13,3 +13,5 @@ export class Sneaker {
 		readonly slug: string
 	) {}
 }
+
+export interface Sneaker {}
