@@ -58,15 +58,18 @@ export const actions: Actions = {
 
 		const marketplaceSearchService = createMarketplaceService();
 
-		const q = await marketplaceSearchService.search({
+		const results = await marketplaceSearchService.search({
 			query: query,
 			shoeSize: profile.shoeSize.toString(),
 			gender: profile.gender,
-			limit: 1,
+			limit: 10,
 			page: 1
 		});
 
-		console.log('Query in +page.server.ts', q);
+		return {
+			form: await superValidate(zod4(searchFormSchema)),
+			products: results
+		};
 	},
 	logout: async ({ locals }) => {
 		const sessionManager = new SessionManager(locals.supabase);

@@ -2,17 +2,14 @@
 	import SneakerCard from '$lib/components/SneakerCard.svelte';
 	import * as Card from '$lib/components/ui/card';
 	import { Sneaker } from '$lib/domain/sneakers/Sneaker';
-	import type { PageData } from './$types';
+	import type { PageProps } from './$types';
 	import DashboardSearchForm from '$lib/forms/DashboardSearchForm.svelte';
 
-	const { data }: { data: PageData } = $props();
-	const user = $derived(data.user);
+	const { data, form: actionData }: PageProps = $props();
+
+	let products = $derived(actionData?.products ?? []);
 
 	let samplequery = $state('Sample query ...');
-
-	function handleSearchQuery(q: string) {
-		samplequery = q;
-	}
 
 	const sneakerSample = new Sneaker(
 		'1',
@@ -48,5 +45,10 @@
 	</div>
 
 	<!-- Card component to display sneakers -->
+	{#if products.length > 0}
+		<pre>{JSON.stringify(products.length, null, 2)}</pre>
+	{:else}
+		<p>No products found</p>
+	{/if}
 	<SneakerCard sneaker={sneakerSample} />
 </main>

@@ -83,6 +83,7 @@ export const searchStockXProducts = async (query: string, page = 1, limit = 20) 
 			collections: []
 		};
 	}
+	console.log('Home page product list: ', stockXData.data[0].variants);
 
 	return {
 		collections: stockXData.data ?? []
