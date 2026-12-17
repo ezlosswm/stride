@@ -1,4 +1,9 @@
-import type { SneakerSearchProps, SneakerSearchProvider } from '../SearchProvider';
+import { Time } from '@internationalized/date';
+import type {
+	ProviderSearchResults,
+	SneakerSearchProps,
+	SneakerSearchProvider
+} from '../SearchProvider';
 
 export class StockXProvider implements SneakerSearchProvider {
 	private apiKey: string;
@@ -29,6 +34,39 @@ export class StockXProvider implements SneakerSearchProvider {
 
 			return [];
 		}
+
+		const shoeSize = props.shoeSize;
+
+		// info i need from stockx
+		// 	provider: 'StockX',
+		// providerProductId: product.id,  // variant id rather
+		// 	name: product.title,
+		// 	brand: product.brand,
+		// 	sku: product.sku,
+		// 	colorway: product.secondary_title,
+		// 	slug: product.slug
+		// 	imageUrl: product.image,
+		// 	url: product.link,
+		// 	price: product.min_price,
+		// 	currency: 'USD',
+		// 	updatedAt: Date.now().toString()
+
+		let sr: ProviderSearchResults[] = stockXData.data.map((product: any) => ({
+			provider: 'StockX',
+			providerProductId: product.id,
+			name: product.title,
+			brand: product.brand,
+			sku: product.sku,
+			colorway: product.secondary_title,
+			slug: product.slug,
+			imageUrl: product.image,
+			url: product.link,
+			price: product.min_price,
+			currency: 'USD',
+			updatedAt: Date.now().toString()
+		}));
+
+		// console.log('Search results: ', sr);
 
 		return stockXData.data ?? [];
 	}

@@ -62,7 +62,7 @@ export const actions: Actions = {
 			query: query,
 			shoeSize: profile.shoeSize.toString(),
 			gender: profile.gender,
-			limit: 10,
+			limit: 1,
 			page: 1
 		});
 

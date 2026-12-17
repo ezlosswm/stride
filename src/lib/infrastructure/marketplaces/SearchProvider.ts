@@ -11,12 +11,14 @@ export type ProviderSearchResults = {
 	providerProductId: string;
 	name: string;
 	brand?: string;
+	slug?: string;
 	sku?: string;
 	colorway?: string;
 	imageUrl?: string;
 	url?: string;
 	price?: number;
 	currency?: string;
+	updatedAt: string;
 };
 
 export interface SneakerSearchProvider {

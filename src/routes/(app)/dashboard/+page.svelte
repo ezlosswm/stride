@@ -46,7 +46,7 @@
 
 	<!-- Card component to display sneakers -->
 	{#if products.length > 0}
-		<pre>{JSON.stringify(products.length, null, 2)}</pre>
+		<pre>{JSON.stringify(products, null, 2)}</pre>
 	{:else}
 		<p>No products found</p>
 	{/if}
